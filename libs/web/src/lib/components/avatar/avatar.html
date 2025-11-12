@@ -1,0 +1,13 @@
+@if (url()) {
+  <img class="avatar-image" 
+  [width]="size()"
+  [height]="size()"
+  ngSrc="{{ url() }}" 
+  [alt]="'avatar'"/>
+}
+@else {
+  <div class="avatar-image placeholder">
+    <span class="material-symbols-outlined">person</span>
+  </div>
+}
+<div [ngClass]="isOnline() ? 'online-indicator' : 'offline-indicator'"></div>

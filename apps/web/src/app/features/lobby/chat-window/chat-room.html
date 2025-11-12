@@ -1,0 +1,148 @@
+
+<header class="chat-header">
+  <button class="burger" (click)="toggleSidebar($event)">
+    <span></span>
+    <span></span>
+    <span></span>
+  </button>
+
+  <div (click)="toggleInfoSidebar($event)" class="info-block">
+    <div class="user-avatar">
+      <app-avatar 
+      [url]="currentChat().avatarUrl"
+      [isOnline]="groupOnlineIndicator"
+      ></app-avatar>
+    </div>
+    
+    <div class="user-info">
+      <h3>{{ currentChat().title }}</h3>
+
+      @if(typingUsersForCurrentChat().length > 0) {
+        <div class="typing-indicator">
+          @if(typingUsersForCurrentChat().length === 1) {
+            <span> typing</span>
+          } @else {
+            <span>{{ typingUsersForCurrentChat().length }} users are typing...</span>
+          }
+          <div class="typing-dots">
+            <span></span>
+            <span></span>
+            <span></span>
+          </div>
+        </div>
+      }
+    </div>
+  </div>
+</header>
+
+<div class="messages" #messagesContainer>
+  @for(value of msgWithAvatarAndStatus(); track value.message.id) {
+    <app-message-item
+      [msg]="value.message"
+      [avatarUrl]="value.avatarUrl"
+      [onlineStatus]="value.OnlineStatus"
+      [currentUserId]="currentUserId()"
+      (avatarClicked)="openInfoSidebarOnAvatarClick($event)"
+    ></app-message-item>
+  }
+</div>
+
+@if(isDragging()) {
+  <div class="drop-overlay">
+    <p>📂 Drop files here</p>
+  </div>
+}
+
+@if(isUploadingFiles()) {
+  <div class="upload-loader">
+    <div class="loader-content">
+      <div class="spinner"></div>
+      <span>Uploading files...</span>
+    </div>
+  </div>
+}
+
+@if (selectedImage()) {
+  <div class="image-modal-backdrop" (click)="closeImageModal()">
+    <div class="image-modal">
+      <button class="modal-close" (click)="closeImageModal()">✖</button>
+      <img 
+        [src]="selectedImage()?.fileId | fileLink"
+        [alt]="selectedImage()?.fileName || 'Image'"
+        class="modal-image"
+      />
+    </div>
+  </div>
+}
+
+<form class="chat-input" (ngSubmit)="sendMessage()">
+  <div class="input-container">
+    <button 
+      type="button" 
+      class="file-button" 
+      (click)="openFileDialog()"
+      [disabled]="isUploadingFiles()"
+      title="Attach file"
+    >
+      @if(isUploadingFiles()) {
+        <div class="mini-spinner"></div>
+      } @else {
+        <svg 
+          xmlns="http://www.w3.org/2000/svg" 
+          width="18" 
+          height="18" 
+          fill="currentColor" 
+          viewBox="0 0 24 24"
+        >
+          <path d="M14,2H6A2,2 0 0,0 4,4V20A2,2 0 0,0 6,22H18A2,2 0 0,0 20,20V8L14,2M18,20H6V4H13V9H18V20Z"/>
+        </svg>
+      }
+    </button>
+    
+    <input 
+      type="text" 
+      [(ngModel)]="newMessage" 
+      name="message" 
+      placeholder="Type a message..." 
+      autocomplete="off"
+      (ngModelChange)="onInputChange()"
+      [disabled]="isUploadingFiles()"
+    />
+
+    <button type="button" (click)="toggleEmojiPicker()" class="emoji-btn">😊</button>
+
+    @if (showEmojiPicker) {
+      <div class="emoji-picker-container">
+      <emoji-mart
+        (emojiSelect)="addEmoji($event)"
+        title="Pick your emoji…"
+        set="apple"
+      ></emoji-mart>
+      </div>
+    }
+    
+    <button 
+      type="submit" 
+      [disabled]="!newMessage || !newMessage.trim() || isUploadingFiles()"
+    >  
+      <svg 
+        xmlns="http://www.w3.org/2000/svg" 
+        width="20" 
+        height="20" 
+        fill="currentColor" 
+        viewBox="0 0 24 24"
+      >
+        <path d="M2.01 21 23 12 2.01 3 2 10l15 2-15 2z"/>
+      </svg>
+    </button>
+  </div>
+  
+  <input 
+    #fileInput
+    type="file" 
+    multiple 
+    accept="*/*"
+    (change)="onFileSelected($event)"
+    style="display: none;"
+  />
+</form>

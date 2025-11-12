@@ -1,0 +1,36 @@
+:host {
+  position: relative;
+
+  .avatar-image {
+    border-radius: 50%;
+    object-fit: cover;
+
+    &.placeholder {
+      background: #2c3e50;
+    }
+  }
+
+  .online-indicator {
+    position: absolute;
+    bottom: 2px;
+    right: 2px;
+    width: 12px;
+    height: 12px;
+    background: #10b981;
+    border: 2px solid white;
+    border-radius: 50%;
+    animation: pulse-dot 2s infinite;
+  }
+
+  .offline-indicator {
+    position: absolute;
+    bottom: 2px;
+    right: 2px;
+    width: 12px;
+    height: 12px;
+    background: #303231;
+    border: 2px solid white;
+    border-radius: 50%;
+    animation: pulse-dot 2s infinite;
+  }
+}

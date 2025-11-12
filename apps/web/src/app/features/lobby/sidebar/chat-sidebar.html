@@ -1,0 +1,153 @@
+<aside class="sidebar" [class.open]="isSidebarOpen()">
+  <header class="sidebar-header">
+    <div class="sidebar-buttons">
+      <div class="sidebar-button">
+        <button class="profile-btn" (click)="openProfile()">
+          <span class="material-symbols-outlined">face_6</span>
+        </button>
+      </div>
+      <div class="sidebar-search">
+        <input
+          type="text"
+          placeholder="Search conversations..."
+          [ngModel]="searchTerm()"
+          (ngModelChange)="onSearchChange($event)"
+        />
+      </div>
+      <div class="sidebar-button add-chat-button">
+        <div class="button-wrapper">
+          <button matIconButton aria-label="add chat" (click)="openCreateChatGroupModal()">+</button>
+        </div>
+        @if (isSidebarOpen()) {
+          <div class="button-wrapper">
+            <button class="close-btn" (click)="closeSidebar()">
+              <svg
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <path
+                  d="M18 6L6 18"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+                <path
+                  d="M6 6L18 18"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </button>
+          </div>
+        }
+      </div>
+    </div>
+  </header>
+
+  @if (searchTerm().length >= 1) {
+    <div class="tab-content">
+      @if (isSearching()) {
+        <app-loader></app-loader>
+      } @else {
+
+        @if (searchResults() && (searchResults()!.users.length > 0 || searchResults()!.groups.length > 0)) {
+
+          @if (searchResults()!.users.length > 0) {
+            <div class="search-results">
+              <h4 class="search-section-title">People</h4>
+              @for (user of searchResults()!.users; track user.id) {
+                <div class="user-suggestion-item" (click)="selectUser(user)">
+                  <app-avatar
+                    class="user-avatar"
+                    [url]="user.avatar || 'https://i.pravatar.cc/150?u=' + user.id"
+                  ></app-avatar>
+                  <div class="user-info">
+                    <span class="username">{{ user.username }}</span>
+                    <span class="action-hint">Click to start conversation</span>
+                  </div>
+                </div>
+              }
+            </div>
+          }
+
+          @if (searchResults()!.groups.length > 0) {
+            <div class="search-results">
+              <h4 class="search-section-title">Groups</h4>
+              @for (group of searchResults()!.groups; track group.id) {
+                <div class="user-suggestion-item" (click)="onGroupSelect(group)">
+                  <app-avatar
+                    class="user-avatar"
+                    [url]="group.avatarUrl || 'https://i.pravatar.cc/150?u=' + group.id"
+                  ></app-avatar>
+                  <div class="user-info">
+                    <span class="username">{{ group.title }}</span>
+                    <span class="action-hint">Click to write a message</span>
+                  </div>
+                </div>
+              }
+            </div>
+          }
+
+        } @else {
+          <div class="no-results">
+            <p>No results found</p>
+            <span class="empty-subtitle">Try a different search term</span>
+          </div>
+        }
+
+      }
+    </div>
+  }
+
+  @else {
+    <mat-tab-group class="sidebar-tabs" mat-stretch-tabs>
+      <mat-tab label="Chats">
+        <div class="tab-content">
+          @for (chatItem of chatDirectList(); track chatItem.id) {
+            <app-chat-item
+              [chatItem]="chatItem"
+              [isActive]="chatItem.id === selectedChatId()"
+              (chatItemSelected)="selectChatItem($event)"
+              (click)="closeSidebar()"
+            ></app-chat-item>
+          }
+          @empty {
+            <div class="empty-state">
+              <span class="material-symbols-outlined empty-icon"></span>
+              <p>No chats yet</p>
+              <span class="empty-subtitle"
+                >Start a conversation with someone</span
+              >
+            </div>
+          }
+        </div>
+      </mat-tab>
+
+      <mat-tab label="Groups">
+        <div class="tab-content">
+          @for (chatItem of chatGroupList(); track chatItem.id) {
+            <app-chat-item
+              [chatItem]="chatItem"
+              [isActive]="chatItem.id === selectedChatId()"
+              (chatItemSelected)="selectChatItem($event)"
+            ></app-chat-item>
+          }
+          @empty {
+            <div class="empty-state">
+              <p>No groups yet</p>
+              <span class="empty-subtitle"
+                >Create a group to start collaborating</span
+              >
+            </div>
+          }
+        </div>
+      </mat-tab>
+    </mat-tab-group>
+  }
+</aside>

@@ -1,0 +1,15 @@
+{
+  "name": "web-e2e",
+  "projectType": "application",
+  "sourceRoot": "apps/web-e2e/tests",
+  "targets": {
+    "e2e": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "playwright test",
+        "cwd": "apps/web-e2e"
+      }
+    }
+  },
+  "tags": []
+}

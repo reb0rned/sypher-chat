@@ -1,0 +1,75 @@
+<div class="message" [ngClass]="{
+  'sent': msg().senderId === currentUserId(),
+  'received': msg().senderId !== currentUserId(),
+  'image-message': msg().type === 'image',
+  'video-message': msg().type === 'video'
+}">
+  @if (avatarUrl()) {
+    <div class="avatar" (click)="openInfoSidebarOnAvatarClick()">
+      <app-avatar
+        [url]="avatarUrl()"
+        [isOnline]="onlineStatus()"
+      ></app-avatar>
+    </div>
+  }
+  <div class="message-content">
+    @if (msg().type === 'image') {
+      <div class="image-container" (click)="onImageClick()">
+        <img 
+          [src]="msg().fileId | fileLink"
+          [alt]="msg().fileName || 'Image'" 
+          class="message-image" 
+          loading="lazy"
+        />
+        <div class="image-overlay">
+          <span class="zoom-icon">⌞ ⌝</span>
+        </div>
+        <span class="time">{{ msg().timestamp | date: 'shortTime' }}</span>
+      </div>
+    }
+    
+    @if (msg().type === 'file') {
+      <div class="file-container">
+        <a 
+          [href]="msg().fileId | fileLink:'download'"
+          [download]="msg().fileName || 'file'"
+          class="message-file"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <div class="file-content">
+            <div class="file-icon">{{ getFileIcon(msg().fileName) }}</div>
+            <div class="file-info">
+              <div class="file-name">{{ msg().fileName || msg().content }}</div>
+              <div class="file-meta">{{ getFileExtension(msg().fileName).toUpperCase() }}</div>
+            </div>
+          </div>
+        </a>
+      </div>
+      <span class="time">{{ msg().timestamp | date: 'shortTime' }}</span>
+    }
+    
+    @if (msg().type === 'video') {
+      <div class="video-container">
+        <video 
+          controls 
+          class="message-video"
+          preload="metadata"
+        >
+          <source 
+            [src]="msg().fileId | fileLink:'download'" 
+            [type]="msg().mimeType || 'video/mp4'" 
+          />
+          Your browser doesn't support video playback.
+        </video>
+        <span class="time">{{ msg().timestamp | date: 'shortTime' }}</span>
+      </div>
+    }
+    
+    @if (!msg().type || msg().type === 'text') {
+      <p class="message-text">{{ msg().content }}</p>
+      <span class="time">{{ msg().timestamp | date: 'shortTime' }}</span>
+    }
+    
+  </div>
+</div>

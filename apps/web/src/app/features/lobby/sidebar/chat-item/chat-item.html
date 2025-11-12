@@ -1,0 +1,26 @@
+<div
+  class="chat-item"
+  [class.active]="isActive()"
+  (click)="itemInteraction()"
+  (keydown.enter)="itemInteraction()"
+  tabindex="0"
+ >
+
+  <app-avatar
+    [url]="chatItem().avatarUrl"
+    [isOnline]="isItGroup ? true : chatItem().isOnline"
+  ></app-avatar>
+
+  <div class="chat-info">
+    <p class="name">{{ chatItem().title }}</p>
+    <p class="last-msg">{{ chatItem().lastMessage }}</p>
+  </div>
+  <div class="chat-meta">
+    <span class="time">{{ chatItem().lastMessageDate | date:'shortTime' }}</span>
+    @if (unreadCount() > 0) {
+      <span class="unread-counter">
+        {{ unreadCount() }}
+      </span>
+    }
+  </div>
+</div>

@@ -1,0 +1,75 @@
+$chat-item-padding: 12px 16px;
+$chat-item-gap: 12px;
+$chat-item-hover-bg: #e9eefc;
+$name-font-weight: bold;
+$last-msg-font-size: 0.85rem;
+$last-msg-color: #666;
+$time-font-size: 0.75rem;
+$time-color: #999;
+
+.chat-item {
+  display: flex;
+  align-items: center;
+  gap: $chat-item-gap;
+  padding: $chat-item-padding;
+  cursor: pointer;
+  transition: background 0.2s;
+
+  &:hover,
+  &.active {
+    background: $chat-item-hover-bg;
+  }
+
+  .chat-info {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .name {
+    font-weight: $name-font-weight;
+    margin: 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .last-msg {
+    margin: 0;
+    font-size: $last-msg-font-size;
+    color: $last-msg-color;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .time {
+    margin-left: auto;
+    font-size: $time-font-size;
+    color: $time-color;
+    flex-shrink: 0;
+  }
+
+  .chat-meta {
+    display: grid;
+    grid-template-rows: 1fr 1fr;
+    align-items: center;
+    row-gap: 4px;
+    margin-left: 8px;
+    flex-shrink: 0;
+    text-align: center;
+    min-width: 0;
+    justify-items: end;
+  }
+
+  .unread-counter {
+    background-color: #3b82f6;
+    color: white;
+    border-radius: 12px;
+    width: fit-content;
+    padding: 0px 6px;
+    font-size: 0.75rem;
+    font-weight: bold;
+    margin-left: 8px;
+    flex-shrink: 0;
+  }
+}

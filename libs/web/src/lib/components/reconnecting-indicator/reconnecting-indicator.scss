@@ -1,0 +1,61 @@
+.indicator {
+    position: fixed;
+    bottom: 32px;
+    right: 32px;
+    background: linear-gradient(135deg, #3b82f6 0%, #6366f1 100%);
+    border: 1px solid #3b82f6;
+    color: #e2e8f0;
+    padding: 12px 20px;
+    border-radius: 12px;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+    backdrop-filter: blur(12px);
+    box-shadow: 
+        0 4px 24px rgba(59, 130, 246, 0.15),
+        0 2px 8px rgba(0, 0, 0, 0.3);
+    animation: gentlePulse 2s ease-in-out infinite;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: all 0.3s ease;
+}
+
+.indicator::before {
+    content: '';
+    width: 6px;
+    height: 6px;
+    background: #3b82f6;
+    border-radius: 50%;
+    animation: dot-pulse 1.5s ease-in-out infinite;
+    box-shadow: 0 0 8px rgba(59, 130, 246, 0.5);
+}
+
+.indicator:hover {
+    transform: translateY(-2px);
+    box-shadow: 
+        0 6px 32px rgba(59, 130, 246, 0.2),
+        0 4px 12px rgba(0, 0, 0, 0.4);
+}
+
+@keyframes gentlePulse {
+    0%, 100% { 
+        opacity: 0.95;
+        transform: scale(1);
+    }
+    50% { 
+        opacity: 0.7;
+        transform: scale(0.98);
+    }
+}
+
+@keyframes dot-pulse {
+    0%, 100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+    50% {
+        opacity: 0.4;
+        transform: scale(0.8);
+    }
+}

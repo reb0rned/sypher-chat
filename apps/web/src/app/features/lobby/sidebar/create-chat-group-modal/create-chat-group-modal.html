@@ -1,0 +1,89 @@
+<h2 mat-dialog-title class="title">Add New Group Chat</h2>
+<mat-dialog-content class="content">
+  <form>
+  <div>
+    <mat-form-field class="w-full">
+      <mat-label class="label">Chat Group Name</mat-label>
+      <input
+        type="text"
+        placeholder="Group Name..."
+        matInput
+        autocomplete="new-password"
+        name="groupname"
+        [(ngModel)]="groupName"
+        (input)="onInputChange()"
+      />
+    </mat-form-field>
+    @if(usernameError) {
+      <p class="error">{{ usernameError }}</p>
+    }
+  </div>
+  
+  @if(selectedUsers().length > 0) {
+    <div class="selected-users-container">
+      <span class="selected-users-label">Selected Users ({{ selectedUsers().length }})</span>
+      <div class="selected-users-chips">
+        @for (user of selectedUsers(); track user.id) {
+          <div class="selected-user-chip">
+            <span class="user-name">{{user.username}}</span>
+            <button class="remove-user-btn" (click)="remove(user)" [attr.aria-label]="'remove ' + user.username">
+              <mat-icon>close</mat-icon>
+            </button>
+          </div>
+        }
+      </div>
+    </div>
+  }
+  
+  <div>
+    <mat-form-field class="w-full">
+      <mat-label>Search Users</mat-label>
+      <input
+        type="text"
+        placeholder="Search user..."
+        name="username"
+        matInput
+        autocomplete="new-password"
+        [ngModel]="searchTerm()"
+        (ngModelChange)="onSearchChange($event)"
+      />
+    </mat-form-field>
+      @if (noSelectedUsersError) {
+        <p class="error">{{ noSelectedUsersError }}</p>
+      }
+    @if (friendsLoading()) {
+      <div class="loading-text">Loading...</div>
+    } @else if (searchResults().length === 0 && !friendsLoading()) {
+      <div class="empty-results">
+        @if (searchTerm()) {
+          <div class="empty-search">
+            <mat-icon class="empty-icon">search_off</mat-icon>
+            <p>No users found matching "{{ searchTerm() }}"</p>
+            <small>Try a different search term</small>
+          </div>
+        } @else {
+          <div class="all-selected">
+            <mat-icon class="empty-icon">group</mat-icon>
+            <p>All users have been selected!</p>
+            <small>Remove some users to see more options</small>
+          </div>
+        }
+      </div>
+    } @else {
+      <mat-list>
+        @for (user of searchResults(); track user.id) {
+          <mat-list-item (click)="addUser(user)" class="cursor-pointer">
+            {{ user.username }}
+          </mat-list-item>
+        }
+      </mat-list>
+    }
+  </div>
+  </form>
+</mat-dialog-content>
+<mat-dialog-actions align="end">
+  <button class="cancel-btn" (click)="onCancel()">Cancel</button>
+  <button class="create-group-btn" (click)="onCreate()">
+    Create
+  </button>
+</mat-dialog-actions>

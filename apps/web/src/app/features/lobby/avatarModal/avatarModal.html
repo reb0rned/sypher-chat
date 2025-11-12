@@ -1,0 +1,10 @@
+  <div class="image-modal-backdrop" (click)="closeAvatarModal()">
+    <div class="image-modal">
+      <button class="modal-close" (click)="closeAvatarModal()">✖</button>
+      <img 
+        [src]="selectedAvatarUrl()"
+        alt="User avatar"
+        class="modal-image"
+      />
+    </div>
+  </div>

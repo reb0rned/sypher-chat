@@ -1,0 +1,52 @@
+<ng-container>
+  <div class="login-container">
+    <form [formGroup]="form" (ngSubmit)="onSubmit()" class="login-form">
+      <h2>Sypher chat</h2>
+
+      <div class="form-group">
+        <label for="email">Email:</label>
+        <input
+          type="email"
+          id="email"
+          formControlName="email"
+          class="form-control"
+        />
+      </div>
+
+      <div class="form-group">
+        <label for="password">Password:</label>
+        <input
+          type="password"
+          id="password"
+          formControlName="password"
+          class="form-control"
+        />
+      </div>
+
+      @if (form.errors?.['invalidCredentials']) {
+      <div class="error-message">
+        Invalid credentials
+      </div>
+      }
+
+      <button
+        type="submit"
+        [disabled]="form.invalid || isSubmitting()"
+        class="btn btn-primary"
+      >
+        {{ isSubmitting() ? 'Signing in...' : 'Sign In' }}
+      </button>
+
+      <div class="auth-links">
+        <p>Don't have an account?</p>
+        <button
+          type="button"
+          (click)="navigateToRegister()"
+          class="btn btn-secondary"
+        >
+          Sign Up
+        </button>
+      </div>
+    </form>
+  </div>
+</ng-container>

@@ -1,0 +1,12 @@
+<div class="chat-app">
+  @if (ifSelectedAvatar()) {
+    <app-avatar-modal />
+  }
+  <app-sidebar />
+
+  <main class="chat-window">
+    <router-outlet />
+  </main>
+
+  <app-info-sidebar />
+</div>
